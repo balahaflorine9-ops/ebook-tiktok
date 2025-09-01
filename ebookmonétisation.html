@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok + IA : Le Guide Complet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #2c2c2c;
+            line-height: 1.8;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            background-color: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            min-height: 100vh;
+        }
+
+        .cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100vh;
+            padding: 2rem;
+            background-image: url('https://images.unsplash.com/photo-1621211152864-77f620b72782?q=80&w=2940&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            border-radius: 16px 16px 0 0;
+            position: relative;
+        }
+        
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .cover-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .cover-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-top: -1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .part-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #3182ce;
+            text-align: center;
+            margin-top: 5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .part-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: #3182ce;
+            border-radius: 2px;
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-top: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        strong {
+            font-weight: 600;
+            color: #3182ce;
+        }
+
+        a {
+            color: #3182ce;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #2c5282;
+            text-decoration: underline;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .code-block {
+            background-color: #f1f3f5;
+            border-left: 4px solid #3182ce;
+            padding: 1.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .prompt-generator {
+            margin-top: 3rem;
+            padding: 2.5rem;
+            border: 2px solid #3182ce;
+            border-radius: 12px;
+            background-color: #fefefe;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        #subjectInput {
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        #generatePromptBtn {
+            transition: all 0.3s ease;
+        }
+
+        /* NOUVEAU STYLE POUR LE SOMMAIRE */
+        .table-of-contents {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .table-of-contents a {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #555;
+            transition: color 0.3s ease, transform 0.2s ease;
+            display: block;
+            border-left: 2px solid transparent;
+            padding-left: 1rem;
+        }
+
+        .table-of-contents a:hover {
+            color: #3182ce;
+            border-left: 2px solid #3182ce;
+            transform: translateX(5px);
+        }
+
+        .table-of-contents ul {
+            margin-left: 0;
+            list-style: none;
+            padding-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .table-of-contents ul a {
+            font-weight: 400;
+            font-size: 1rem;
+            color: #777;
+        }
+
+        /* Media queries for smaller screens */
+        @media (max-width: 768px) {
+            .table-of-contents {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Page de couverture -->
+    <section class="cover">
+        <div class="cover-content">
+            <h1 class="cover-title">Faire 10K par mois avec TikTok + IA</h1>
+            <p class="cover-subtitle">Le Guide Complet pour Générer des Vidéos et Maximiser la Monétisation</p>
+        </div>
+    </section>
+
+    <!-- Début du contenu de l'ebook -->
+    <div class="container">
+        <!-- Table des matières -->
+        <h2 class="part-title" id="sommaire">Table des matières</h2>
+        <ul class="table-of-contents">
+            <li><a href="#partie1">Partie 1 : Les fondamentaux de la monétisation sur TikTok</a>
+                <ul>
+                    <li><a href="#chapitre1">Chapitre 1 : Comprendre le Fonds pour les Créateurs</a></li>
+                    <li><a href="#chapitre2">Chapitre 2 : Les niches thématiques rentables pour l'IA</a></li>
+                </ul>
+            </li>
+            <li><a href="#partie2">Partie 2 : Accéder à un compte monétisé, où que vous soyez</a>
+                <ul>
+                    <li><a href="#chapitre3">Chapitre 3 : Contourner les restrictions géographiques</a></li>
+                </ul>
+            </li>
+            <li><a href="#partie3">Partie 3 : Utiliser VEO 3 gratuitement : la révolution IA</a>
+                <ul>
+                    <li><a href="#chapitre4">Chapitre 4 : La méthode des 300 € de crédit sur Google Cloud</a></li>
+                    <li><a href="#chapitre5">Chapitre 5 : L'astuce avec l'application "Opal"</a></li>
+                    <li><a href="#chapitre6">Chapitre 6 : L'astuce Flow et Google AI Pro</a></li>
+                </ul>
+            </li>
+            <li><a href="#partie4">Partie 4 : De la vidéo IA à la publication virale</a>
+                <ul>
+                    <li><a href="#chapitre7">Chapitre 7 : Assemblage et optimisation avec CapCut</a></li>
+                    <li><a href="#chapitre8">Chapitre 8 : Les secrets pour percer sur TikTok</a></li>
+                    <li><a href="#chapitre9">Chapitre 9 : Exemples de prompts pour des vidéos virales</a></li>
+                    <li><a href="#chapitre10">Chapitre 10 : Créer vos propres prompts viraux avec l'IA</a></li>
+                </ul>
+            </li>
+            <li><a href="#conclusion">Conclusion : Vous êtes un créateur de contenu IA</a></li>
+            <li><a href="#generateur">Générateur de Prompts Viraux ✨</a></li>
+        </ul>
+        <hr class="my-8 border-gray-300">
+
+        <div class="intro-section">
+            <h2 class="part-title">Introduction : Créer des vidéos virales sans effort grâce à l'IA</h2>
+            <p class="intro-text">
+                Bienvenue dans ce guide, conçu pour vous permettre de générer des revenus sur TikTok sans avoir à vous montrer personnellement. L'intelligence artificielle rend cette ambition non seulement possible, mais aussi accessible à tous.
+            </p>
+            <p class="intro-text">
+                Ce document est votre feuille de route pour exploiter l'IA dans la création de vidéos captivantes, surmonter les obstacles géographiques liés à la monétisation et, surtout, générer des revenus de manière efficace. Oubliez les méthodes complexes ; nous allons nous concentrer sur des techniques directes et applicables immédiatement.
+            </p>
+            <p class="intro-text">
+                Êtes-vous prêt à transformer votre approche de la création de contenu ?
+            </p>
+        </div>
+
+        <div class="main-content">
+            <!-- Partie 1 -->
+            <h2 class="part-title" id="partie1">Partie 1 : Les fondamentaux de la monétisation sur TikTok</h2>
+            <h3 class="chapter-title" id="chapitre1">Chapitre 1 : Comprendre le Fonds pour les Créateurs</h3>
+            <p>
+                Le <strong>Fonds pour les Créateurs</strong> de TikTok est le principal mécanisme de monétisation de la plateforme. Il vous rémunère pour le nombre de vues qualifiées sur vos vidéos, reconnaissant ainsi votre contribution à l'écosystème de contenu.
+            </p>
+            <p>
+                Pour être éligible à ce programme, vous devez remplir les critères suivants :
+            </p>
+            <ul>
+                <li>Avoir au moins <strong>18 ans</strong>.</li>
+                <li>Avoir un minimum de <strong>10 000 abonnés</strong>.</li>
+                <li>Avoir cumulé <strong>100 000 vues qualifiées</strong> au cours des 30 derniers jours.</li>
+                <li>Résider dans un pays éligible. (Note : des solutions pour contourner cette restriction seront présentées ci-dessous.)</li>
+            </ul>
+            <p>
+                Le montant exact que vous gagnez est variable, influencé par des facteurs tels que la durée de visionnage, la localisation de votre audience et le type de contenu. En règle générale, la rémunération est calculée par tranche de 1 000 vues et peut rapidement augmenter à mesure que vos vidéos deviennent virales.
+            </p>
+
+            <h3 class="chapter-title" id="chapitre2">Chapitre 2 : Les niches thématiques rentables pour l'IA</h3>
+            <p>
+                L'IA excelle dans la création de contenu qui ne nécessite pas de présence physique. Voici quelques-uns des thèmes les plus performants pour générer des vidéos avec l'IA :
+            </p>
+            <ul>
+                <li><strong>Vidéos de motivation :</strong> Intégration de citations inspirantes sur des arrière-plans visuels attrayants (nature, paysages urbains, etc.).</li>
+                <li><strong>Contenu historique :</strong> Création de courts récits animés sur des faits historiques surprenants.</li>
+                <li><strong>Conseils pratiques :</strong> Mise en scène visuelle de conseils et d'astuces dans divers domaines.</li>
+            </ul>
+            <p>
+                Choisissez une <strong>niche</strong> qui vous passionne. L'IA se chargera de la production du contenu.
+            </p>
+
+            <!-- Partie 2 -->
+            <h2 class="part-title" id="partie2">Partie 2 : Accéder à un compte monétisé, où que vous soyez</h2>
+            <h3 class="chapter-title" id="chapitre3">Chapitre 3 : Contourner les restrictions géographiques</h3>
+            <p>
+                Si votre pays n'est pas éligible au programme de monétisation de TikTok, la solution la plus efficace est d'acquérir un compte pré-monétisé.
+            </p>
+            <p>
+                L'achat d'un compte déjà éligible offre plusieurs avantages stratégiques :
+            </p>
+            <ul>
+                <li><strong>Gain de temps :</strong> Vous évitez des mois, voire des années, de travail pour atteindre les 10 000 abonnés et les 100 000 vues. Vous commencez immédiatement.</li>
+                <li><strong>Accès garanti à la monétisation :</strong> Cette approche vous permet de contourner les barrières géographiques et de générer des revenus dès le premier jour.</li>
+                <li><strong>Crédibilité immédiate :</strong> Un compte avec une base d'abonnés établie attire plus facilement de nouveaux followers et renforce votre légitimité.</li>
+                <li><strong>Avantage concurrentiel :</strong> Vous vous concentrez directement sur la création de contenu de qualité plutôt que sur les étapes initiales du développement de l'audience.</li>
+                <li><strong>Sécurité :</strong> L'achat via une plateforme spécialisée et sécurisée garantit un transfert du compte sans risque.</li>
+            </ul>
+            <p>
+                En optant pour cette méthode, vous éliminez les principaux freins à votre succès (barrières géographiques, croissance lente) et démarrez avec un compte déjà opérationnel et rentable.
+            </p>
+            <p>
+                Vous pouvez trouver ce type de services sur des plateformes dédiées, telles que <a href="https://www.compte-monetise.fr" target="_blank">compte-monetise.fr</a>.
+            </p>
+
+            <!-- Partie 3 -->
+            <h2 class="part-title" id="partie3">Partie 3 : Utiliser VEO 3 gratuitement : la révolution IA</h2>
+            <h3 class="chapter-title" id="chapitre4">Chapitre 4 : La méthode des 300 € de crédit sur Google Cloud <a href="https://youtu.be/ynQYggLY5IQ?feature=shared" target="_blank" class="text-blue-500 font-normal hover:underline">(Tutoriel vidéo)</a></h3>
+            <p>
+                VEO 3 est un outil puissant pour la génération de vidéos par IA. Bien que son coût puisse être élevé, il existe des méthodes pour l'utiliser sans frais.
+            </p>
+            <p>
+                Google Cloud propose un crédit de 300 € pour tester sa plateforme, que vous pouvez utiliser pour faire fonctionner VEO 3.
+            </p>
+            <p>
+                Comment ça marche ?
+            </p>
+            <ul>
+                <li>Créez un compte Google Cloud. Un numéro de carte de crédit est requis, mais vous ne serez facturé que si vous dépassez le crédit de 300 €.</li>
+                <li>Lancez un serveur (une "machine virtuelle") avec la configuration adaptée pour faire fonctionner VEO 3.</li>
+                <li>Utilisez VEO 3. Les coûts d'utilisation du serveur seront déduits de votre crédit de 300 €. C'est une méthode simple et efficace pour commencer.</li>
+            </ul>
+
+            <h3 class="chapter-title" id="chapitre5">Chapitre 5 : L'astuce avec l'application "Opal" <a href="https://youtu.be/30pSZ7DrknY?feature=shared" target="_blank" class="text-blue-500 font-normal hover:underline">(Tutoriel vidéo)</a></h3>
+            <p>
+                Une autre astuce consiste à utiliser l'application Opal pour accéder à VEO 3 gratuitement. Un VPN peut être nécessaire si vous n'êtes pas aux États-Unis.
+            </p>
+            <p>
+                Comment procéder, étape par étape :
+            </p>
+            <ol>
+                <li>Installez un VPN sur votre navigateur (comme Browsec pour Firefox) et activez-le pour vous connecter depuis les États-Unis.</li>
+                <li>Accédez au site d'Opal en cherchant "Opal with Google".</li>
+                <li>Créez un compte avec n'importe quelle adresse email.</li>
+                <li>Cliquez sur "Create new" pour démarrer un nouveau projet.</li>
+                <li>Copiez et collez le prompt ci-dessous pour créer l'application de génération de vidéos avec VEO 3 :</li>
+            </ol>
+            <div class="code-block">
+                <code>
+                    Create a dedicated image animation app named "Photo to Motion Studio".<br>
+                    The app should have a simple, step-by-step vertical layout that guides the user through the process.<br>
+                    1. Step 1: Upload Image<br>
+                    At the very top, there should be a large file upload area. It should be clearly labeled: "Upload Your Starting Image (JPG or PNG)".<br>
+                    2. Step 2: Describe Animation<br>
+                    Directly below the image uploader, add a large text area labeled: "Animation Instructions".<br>
+                    The placeholder text inside this box should guide the user, saying: "Describe how you want to animate the image. For example: 'Make the waterfall move and add a subtle mist effect,' or 'Slowly zoom in on the person's face and make them blink.'".<br>
+                    3. Generate Button<br>
+                    Below the instructions box, add a prominent button labeled "Animate Image".<br>
+                    When the user clicks the "Animate Image" button, the app must perform the following action:<br>
+                    Take the uploaded image and the animation instructions from the text box and send them to the Veo-3 model to generate a video.<br>
+                    Output:<br>
+                    Once the video is generated, display it in a video player below the "Animate Image" button.<br>
+                    Add a "Download Video" button directly underneath the player.
+                </code>
+            </div>
+            <p>
+                Générez votre vidéo en écrivant le script souhaité. Vous pouvez aussi ajouter une image de base.
+            </p>
+            <p>
+                Pour sauvegarder, faites un clic droit sur la vidéo et sélectionnez "Enregistrer la vidéo sous...". Le fichier sera en MP4 et sans filigrane.
+            </p>
+            <p>
+                <strong>Astuce :</strong> Si vous atteignez une limite, vous pouvez simplement vous déconnecter et créer un nouveau compte avec une autre adresse email.
+            </p>
+
+            <h3 class="chapter-title" id="chapitre6">Chapitre 6 : L'astuce Flow et Google AI Pro <a href="https://youtu.be/nh9fzyEDtE4?feature=shared" target="_blank" class="text-blue-500 font-normal hover:underline">(Tutoriel vidéo)</a></h3>
+            <p>
+                Une autre méthode puissante pour accéder à VEO 3 est d'exploiter le mois d'essai gratuit de Google AI Pro en combinaison avec un outil de workflow comme Flow. Cette technique est idéale pour ceux qui souhaitent une approche plus automatisée et professionnelle.
+            </p>
+            <p>
+                Comment ça marche ?
+            </p>
+            <ol>
+                <li>Inscrivez-vous à Google AI Pro et activez votre mois d'essai gratuit. Cela vous donne accès à des modèles avancés et à un volume de requêtes plus élevé.</li>
+                <li>Utilisez un outil de workflow comme Flow pour créer un "pipeline" automatisé. Ce pipeline se connecte à votre compte Google AI Pro.</li>
+                <li>Configurez un "Flow" qui envoie vos prompts à VEO 3 via votre accès Google AI Pro.</li>
+                <li>Le résultat (la vidéo) est ensuite généré et peut être automatiquement envoyé vers un service de stockage ou directement à votre appareil.</li>
+            </ol>
+            <p>
+                Cette méthode est plus technique mais elle vous permet d'utiliser VEO 3 de manière très efficace, en gérant le processus de génération de manière structurée et professionnelle.
+            </p>
+
+            <!-- Partie 4 -->
+            <h2 class="part-title" id="partie4">Partie 4 : De la vidéo IA à la publication virale</h2>
+            <h3 class="chapter-title" id="chapitre7">Chapitre 7 : Assemblage et optimisation avec CapCut <a href="https://www.youtube.com/watch?v=0jFHnYbKMdE" target="_blank" class="text-blue-500 font-normal hover:underline">(Tutoriel vidéo)</a></h3>
+            <p>
+                Une fois vos clips vidéo générés par l'IA, il est temps de les finaliser. Utilisez une application de montage vidéo gratuite comme <strong>CapCut</strong>.
+            </p>
+            <ul>
+                <li><strong>Montez vos clips</strong> dans l'ordre de votre script.</li>
+                <li><strong>Ajoutez du texte</strong> pour accompagner votre narration.</li>
+                <li><strong>Intégrez une musique tendance</strong> que vous pouvez trouver directement sur TikTok.</li>
+                <li><strong>Ajustez le format</strong> pour le format vertical 9:16, idéal pour TikTok.</li>
+            </ul>
+
+            <h3 class="chapter-title" id="chapitre8">Chapitre 8 : Les secrets pour percer sur TikTok</h3>
+            <p>
+                Le succès sur TikTok repose sur des principes simples mais puissants :
+            </p>
+            <p>
+                Le "Hook" : Les 3 premières secondes sont cruciales. Elles doivent capter l'attention du spectateur immédiatement. Pour les vidéos IA, le hook doit être intégré dès les premières lignes de votre script ou dans l'image de départ.
+            </p>
+            <p>
+                Exemples de hooks efficaces :
+            </p>
+            <ul>
+                <li><strong>Question choc :</strong> "Et si je te disais que tout ce que tu sais sur la Rome antique est faux ?"</li>
+                <li><strong>Statistique surprenante :</strong> "99 % des gens n'utilisent qu'un pour cent de leur téléphone. Voici comment faire partie des 1 %."</li>
+                <li><strong>"Top X" :</strong> "Les 3 inventions les plus folles de l'histoire que personne n'utilise aujourd'hui."</li>
+                <li><strong>"Storytelling" :</strong> "Il y a 5 ans, j'ai tout perdu. C'est grâce à cette astuce que j'ai remonté la pente."</li>
+            </ul>
+            <ul>
+                <li><strong>Les sons tendances :</strong> L'audio est un facteur clé de viralité. Utilisez des sons populaires dans votre niche pour augmenter votre visibilité.</li>
+                <li><strong>Les hashtags :</strong> Utilisez des hashtags pertinents pour que vos vidéos soient facilement découvertes par votre public cible.</li>
+                <li><strong>La constance :</strong> Publiez plusieurs vidéos par jour. La régularité est un élément essentiel de l'algorithme de TikTok pour vous donner de la visibilité.</li>
+            </ul>
+
+            <h3 class="chapter-title" id="chapitre9">Chapitre 9 : Exemples de prompts pour des vidéos virales</h3>
+            <p>
+                Voici des exemples de prompts que vous pouvez directement utiliser ou modifier pour vos propres créations.
+            </p>
+            <div class="code-block">
+                <code>
+                    <strong>Prompt pour une vidéo de motivation :</strong> "Génère une vidéo en 9:16. L'animation montre un homme qui court dans une forêt de plus en plus dense, de jour en nuit. La musique est épique. Sur la vidéo, le texte suivant apparaît : 'N'abandonne jamais, le plus grand obstacle est ton propre doute.'"
+                </code>
+            </div>
+            <div class="code-block">
+                <code>
+                    <strong>Prompt pour un fait historique :</strong> "Crée une vidéo en 9:16 qui illustre le prompt suivant : 'Imagine une scène d'action au Moyen Âge, avec un château fort. L'animation montre une catapulte qui lance un objet inattendu : un essaim d'abeilles. Texte à l'écran : 'Au Moyen Âge, on utilisait des ruches comme armes de guerre."
+                </code>
+            </div>
+            <div class="code-block">
+                <code>
+                    <strong>Prompt pour une astuce :</strong> "Génère une vidéo en 9:16. L'animation montre des objets quotidiens (une tasse, un cahier, un téléphone) qui s'empilent pour former une pile. Sur l'écran, le texte suivant défile : 'Comment organiser sa vie en 3 étapes. 1. Élimine ce qui ne te sert plus. 2. Crée un planning simple. 3. Concentre-toi sur une tâche à la fois.'"
+                </code>
+            </div>
+            <p>
+                <strong>Prompts pour une vidéo de type "Gorille" :</strong>
+            </p>
+            <div class="code-block">
+                <code>
+                    Gorille 1 : "Cinematic shot of a silverback gorilla, extremely detailed, with powerful muscles and an intense, realistic face. The gorilla is shown walking slowly and confidently through a dense jungle. Use a high-quality camera lens effect. 4K, realistic."<br>
+                    Gorille 2 : "A hyper-realistic gorilla in a boxing ring, wearing boxing gloves. He's looking at the camera with a confident, fierce expression. The video is set in a slow-motion, epic style. Very detailed fur and cinematic lighting."<br>
+                    Humain : "A very muscular human bodybuilder, with veins and detailed muscles, performing a bench press in a gym. The video shows his power and force. The camera angle is from below. Use cinematic lighting."
+                </code>
+            </div>
+            <div class="code-block">
+                <code>
+                    ASMR 1 : "A very close-up shot of a hand slicing a juicy strawberry with a knife. The camera focuses on the cut itself, with high detail and a slow-motion effect. The background is blurred. The sound of the slice is very clear. High quality, macro photography."<br>
+                    ASMR 2 : "Top-down view of a ripe orange being peeled slowly, with high detail on the texture of the fruit and the sound of the skin coming off. The video shows the peel detaching in one piece. Very clean, high quality, food photography style."
+                </code>
+            </div>
+
+            <h3 class="chapter-title" id="chapitre10">Chapitre 10 : Créer vos propres prompts viraux avec l'IA</h3>
+            <p>
+                Pour ne jamais manquer d'inspiration, utilisez une IA générative comme <strong>Gemini</strong> ou <strong>ChatGPT</strong> pour créer des prompts sur mesure.
+            </p>
+            <p>
+                Le prompt à utiliser :
+            </p>
+            <div class="code-block">
+                <code>
+                    "Agis comme un expert en création de contenu viral pour TikTok. Je veux que tu me crées un prompt pour générer une vidéo. Le prompt doit être en anglais, très détaillé, et inclure des termes comme 'cinematic shot', 'hyper-realistic', '4K' pour une très haute qualité. Mon sujet est [insérez votre sujet ici]."
+                </code>
+            </div>
+            <p>
+                Cette méthode vous permettra de créer du contenu unique, parfaitement adapté à votre niche.
+            </p>
+
+            <!-- Conclusion -->
+            <h2 class="part-title" id="conclusion">Conclusion : Vous êtes un créateur de contenu IA</h2>
+            <p>
+                Vous disposez maintenant de toutes les informations pour réussir. Vous comprenez la monétisation, vous connaissez les solutions pour les restrictions géographiques et vous maîtrisez les outils pour créer du contenu de qualité. Le plus difficile est fait.
+            </p>
+            <p>
+                Il ne vous reste plus qu'à passer à l'action. Commencez petit, amusez-vous et regardez votre audience grandir. Le monde de l'IA est prêt à vous accueillir.
+            </p>
+        </div>
+        
+        <!-- Interactive Section for Gemini API -->
+        <hr class="my-8 border-gray-300">
+        <div class="prompt-generator" id="generateur">
+            <h3 class="chapter-title" style="margin-top: 0;">Générateur de Prompts Viraux ✨</h3>
+            <p>Entrez un sujet ci-dessous, et l'IA va vous créer un prompt détaillé et optimisé pour générer une vidéo virale avec VEO 3.</p>
+            <div class="mt-6 flex flex-col items-center">
+                <input type="text" id="subjectInput" placeholder="Ex: La vie secrète des chats" class="w-full max-w-lg p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-all duration-300 bg-white text-black">
+                <button id="generatePromptBtn" class="mt-4 px-6 py-3 bg-blue-500 text-white font-bold rounded-full shadow-lg hover:bg-blue-600 transition-all duration-300 transform hover:scale-105">
+                    Générer un prompt ✨
+                </button>
+            </div>
+            <div id="loading" class="mt-4 hidden text-gray-500">Chargement...</div>
+            <div id="promptOutput" class="mt-6 text-left code-block hidden"></div>
+        </div>
+        <!-- End of Interactive Section -->
+
+    </div>
+
+    <script>
+        const subjectInput = document.getElementById('subjectInput');
+        const generatePromptBtn = document.getElementById('generatePromptBtn');
+        const promptOutput = document.getElementById('promptOutput');
+        const loadingIndicator = document.getElementById('loading');
+        
+        generatePromptBtn.addEventListener('click', async () => {
+            const subject = subjectInput.value.trim();
+            if (!subject) {
+                subjectInput.placeholder = "Veuillez entrer un sujet pour générer le prompt.";
+                subjectInput.classList.add('border-red-500');
+                setTimeout(() => {
+                    subjectInput.placeholder = "Ex: La vie secrète des chats";
+                    subjectInput.classList.remove('border-red-500');
+                }, 2000);
+                return;
+            }
+
+            loadingIndicator.classList.remove('hidden');
+            promptOutput.classList.add('hidden');
+            promptOutput.textContent = '';
+
+            const systemPrompt = "Act as an expert in creating viral TikTok content. You are a master of video prompts for generative AI models like VEO-3. Your task is to generate a detailed, cinematic, and highly engaging video prompt in English based on a user-provided topic. The prompt must be concise, creative, and contain high-quality keywords like 'cinematic shot', 'hyper-realistic', '4K', 'epic style', 'slow-motion', 'high detail', and 'cinematic lighting'. The final prompt must be a single paragraph. The output must be the prompt text ONLY, without any introductory or concluding sentences. If the user's input is a question or a general conversation, respond with an example prompt for a viral video about a surprising historical fact.";
+            const userQuery = `My topic is: ${subject}. Generate a viral TikTok video prompt for VEO-3.`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            const apiKey = "AIzaSyCYuLNfCDxgcQmRhxL44rDKCPZMOnBTh-4";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            // Exponential backoff for API calls
+            const callAPI = async (retries = 3) => {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (!response.ok) {
+                        if (response.status === 429 && retries > 0) {
+                            const delay = Math.pow(2, 3 - retries) * 1000 + Math.random() * 500;
+                            await new Promise(res => setTimeout(res, delay));
+                            return callAPI(retries - 1);
+                        }
+                        throw new Error(`API call failed with status: ${response.status}`);
+                    }
+                    
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) {
+                        promptOutput.textContent = text;
+                        promptOutput.classList.remove('hidden');
+                    } else {
+                        throw new Error('No text generated by the API.');
+                    }
+                } catch (error) {
+                    console.error('Erreur:', error);
+                    promptOutput.textContent = 'Désolé, une erreur est survenue lors de la génération du prompt. Veuillez réessayer.';
+                    promptOutput.classList.remove('hidden');
+                } finally {
+                    loadingIndicator.classList.add('hidden');
+                }
+            };
+            
+            callAPI();
+        });
+    </script>
+</body>
+</html>
